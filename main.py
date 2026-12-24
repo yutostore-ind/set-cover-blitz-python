@@ -158,8 +158,10 @@ def main():
                 pos += 1
                 mask = 0
                 for _ in range(k):
-                    mask |= 1 << nums[pos]
+                    e = nums[pos]
                     pos += 1
+                    if 0 <= e < u:
+                        mask |= 1 << e
                 masks.append(mask)
             answers.append(solve_instance(u, masks))
     with open(os.path.join(out_dir, name[:-3] + ".out"), "w") as fh:
